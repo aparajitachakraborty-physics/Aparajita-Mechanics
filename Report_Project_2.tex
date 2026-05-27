@@ -1,0 +1,42 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath}
+\usepackage{graphicx}
+\usepackage{geometry}
+\geometry{a4paper, margin=1in}
+
+\title{\textbf{Computational Mechanics: Projectile Trajectory Simulation Without External Libraries}}
+\author{Aparajita Chakraborty \\ BSc Physics Honors}
+\date{27 May, 2026}
+
+\begin{document}
+	
+	\maketitle
+	
+	\section{Introduction}
+	This report outlines the theoretical framework for a text-based, discrete-time projectile tracking engine. The simulation models the two-dimensional kinematics of a particle launched under uniform gravitational acceleration without atmospheric drag, utilizing primitive loops rather than external computational libraries.
+	
+	\section{Theoretical Framework}
+	A projectile launched with an initial velocity $u$ at an angle $\theta$ relative to the horizontal plane decomposes into independent orthogonal vectors. The governing equations of motion are expressed as:
+	
+	\subsection{Velocity Components}
+	The initial horizontal velocity $u_x$ and vertical velocity $u_y$ are given by:
+	\begin{equation}
+    	u_x = u \cos(\theta)
+	\end{equation}
+	\begin{equation}
+		u_y(t) = u \sin(\theta) - gt
+	\end{equation}
+	
+	\subsection{Position Coordinates}
+	By integrating the velocity components with respect to time $t$, the spatial coordinates $(x, y)$ at any discrete interval are defined algebraically as:
+	\begin{equation}
+		x(t) = u \cos(\theta) \cdot t
+	\end{equation}
+	\begin{equation}
+		y(t) = u \sin(\theta) \cdot t - \frac{1}{2}gt^2
+	\end{equation}
+	
+	\section{Computational Algorithm}
+	The Python 3 script executes a \texttt{for} loop that discretizes time into steps of $\Delta t = 0.2$ seconds. At each iteration, the program updates equations (3) and (4). A conditional control structure terminates the execution array immediately upon the boundary condition $y(t) < 0$, signifying ground impact.
+	
+\end{document}
